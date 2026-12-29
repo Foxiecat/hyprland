@@ -88,12 +88,12 @@ hl.bind(mainMod .. " + 2", hl.dsp.focus({ monitor = MONITOR2 }))
 
 -- Focus on workspace number
 -- Absolute
-for i = 1, NUM_WPM do
+for i = 1, WORKSPACES_PER_MONITOR do
 	local key = i % 10
 	hl.bind(mainMod .. " + ALT + " .. key, hl.dsp.focus({ workspace = i }))
 end
 -- Relative
-for i = 1, NUM_WPM do
+for i = 1, WORKSPACES_PER_MONITOR do
 	local key = i % 10
 	hl.bind(mainMod .. " + CONTROL + " .. key, hl.dsp.focus({ workspace = "m~" .. i }))
 end
@@ -118,7 +118,7 @@ hl.bind(mainMod .. " + CONTROL + SHIFT + Down",      hl.dsp.window.move({ worksp
 hl.bind(mainMod .. " + CONTROL + SHIFT + Up",       hl.dsp.window.move({ workspace = "m-1" }))
 hl.bind(mainMod .. " + CONTROL + SHIFT + mouse_up",   hl.dsp.window.move({ workspace = "m-1" }))
 hl.bind(mainMod .. " + CONTROL + SHIFT + mouse_down", hl.dsp.window.move({ workspace = "m+1" }))
-for i = 1, NUM_WPM do
+for i = 1, WORKSPACES_PER_MONITOR do
     local key = i % 10
     hl.bind(mainMod .. " + SHIFT + CONTROL + " .. key, hl.dsp.window.move({ workspace = "m~" .. i }))
 end
