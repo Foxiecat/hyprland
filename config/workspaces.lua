@@ -2,15 +2,23 @@
 -- https://wiki.hyprland.org/Configuring/Basics/Workspace-Rules/
 -- Workspace Rules
 
-hl.workspace_rule({ workspace = "name:gaming", monitor = PRIMARY_MONITOR, default = true, layout = "scrolling" })
-hl.workspace_rule({ workspace = "1", monitor = PRIMARY_MONITOR, default = true, persistent = true })
-hl.workspace_rule({ workspace = "2", monitor = PRIMARY_MONITOR, default = true, persistent = true })
-hl.workspace_rule({ workspace = "3", monitor = PRIMARY_MONITOR, default = true, persistent = true })
-hl.workspace_rule({ workspace = "4", monitor = PRIMARY_MONITOR, default = true, persistent = true })
 
-hl.workspace_rule({ workspace = "8", monitor = MONITOR2, persistent = true, layout = "scrolling" })
-hl.workspace_rule({ workspace = "9", monitor = MONITOR2, persistent = true, layout = "scrolling" })
-hl.workspace_rule({ workspace = "10", monitor = MONITOR2, persistent = true, layout = "scrolling" })
+local function create_workspaces(monitor)
+    for i = 1, WORKSPACES_PER_MONITOR do
+        hl.workspace_rule({
+            workspace   = tostring(monitor.id * WORKSPACES_PER_MONITOR + i),
+            monitor     = monitor.name,
+            default     = (i == 1),
+            persistent  = true
+        })
+    end
+end
+
+for _, monitor in ipairs(hl.get_monitors()) do
+    create_workspaces(monitor)
+end
+
+hl.workspace_rule({ workspace = "name:gaming", monitor = PRIMARY_MONITOR })
 
 -- Smart Gaps
 hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
